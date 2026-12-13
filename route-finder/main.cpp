@@ -115,7 +115,6 @@ int main() {
         }
     }
 
-    // Chi dung cho stdin tu terminal; test runner chuyen huong stdin nen khong bi dung cho.
 #ifdef _WIN32
     const bool interactiveInput = _isatty(_fileno(stdin)) != 0;
 #else
