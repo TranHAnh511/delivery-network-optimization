@@ -100,7 +100,10 @@ int main() {
             ? bfsShortestPath(graph, start, target)
             : dijkstraShortestPath(graph, start, target);
 
-        if (!result.reachable) {
+        if (result.overflow) {
+            cout << "Tong trong so vuot qua mien bieu dien long long.\n";
+            return 2;
+        } else if (!result.reachable) {
             cout << "Khong ton tai duong di tu " << start << " den " << target << ".\n";
         } else {
             cout << "Duong di: ";

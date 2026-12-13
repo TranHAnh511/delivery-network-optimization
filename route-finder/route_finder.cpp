@@ -44,15 +44,29 @@ std::vector<int> dfsTraversal(const Graph& graph, int start) {
     if (!validVertex(graph, start)) return {};
     std::vector<bool> visited(graph.size(), false);
     std::vector<int> order;
-    // DFS de quy: danh dau va ghi nhan dinh truoc khi tham cac dinh ke chua den.
-    std::function<void(int)> dfs = [&](int u) {
-        visited[u] = true;
-        order.push_back(u);
-        for (const Edge& edge : graph[u]) {
-            if (!visited[edge.to]) dfs(edge.to);
-        }
+    struct Frame {
+        int vertex;
+        std::size_t nextEdge;
     };
-    dfs(start);
+
+    // Mo phong quay lui cua DFS de quy bang stack, tranh tran stack he thong.
+    std::vector<Frame> stack{{start, 0}};
+    visited[start] = true;
+    order.push_back(start);
+    while (!stack.empty()) {
+        Frame& frame = stack.back();
+        if (frame.nextEdge == graph[frame.vertex].size()) {
+            stack.pop_back();
+            continue;
+        }
+
+        const int next = graph[frame.vertex][frame.nextEdge++].to;
+        if (!visited[next]) {
+            visited[next] = true;
+            order.push_back(next);
+            stack.push_back({next, 0});
+        }
+    }
     return order;
 }
 
@@ -66,7 +80,7 @@ bool dfsReachable(const Graph& graph, int start, int target) {
         int u = stack.back();
         stack.pop_back();
         if (u == target) return true;
-        for (const Edge& edge : graph[u]) {
+        for (const RouteEdge& edge : graph[u]) {
             if (!visited[edge.to]) {
                 visited[edge.to] = true;
                 stack.push_back(edge.to);
@@ -91,7 +105,7 @@ PathResult bfsShortestPath(const Graph& graph, int start, int target) {
         int u = q.front();
         q.pop();
         if (u == target) break;
-        for (const Edge& edge : graph[u]) {
+        for (const RouteEdge& edge : graph[u]) {
             int v = edge.to;
             if (distance[v] == -1) {
                 distance[v] = distance[u] + 1;
@@ -113,14 +127,16 @@ PathResult dijkstraShortestPath(const Graph& graph, int start, int target) {
     PathResult result;
     if (!validVertex(graph, start) || !validVertex(graph, target)) return result;
 
-    const long long INF = std::numeric_limits<long long>::max() / 4;
-    std::vector<long long> distance(graph.size(), INF);
+    const long long MAX_DISTANCE = std::numeric_limits<long long>::max();
+    std::vector<long long> distance(graph.size(), 0);
+    std::vector<bool> reached(graph.size(), false);
     std::vector<int> parent(graph.size(), -1);
     using State = std::pair<long long, int>;
     // Min-heap lay dinh co khoang cach tam thoi nho nhat ra xu ly truoc.
     std::priority_queue<State, std::vector<State>, std::greater<State>> pq;
 
     distance[start] = 0;
+    reached[start] = true;
     pq.push({0, start});
     while (!pq.empty()) {
         auto [dist, u] = pq.top();
@@ -129,21 +145,28 @@ PathResult dijkstraShortestPath(const Graph& graph, int start, int target) {
         if (dist != distance[u]) continue;
         if (u == target) break;
 
-        for (const Edge& edge : graph[u]) {
+        for (const RouteEdge& edge : graph[u]) {
             if (edge.weight < 0) return result;
-            // Relax canh khi tong moi nho hon; kiem tra truoc de tranh tran so.
-            if (dist <= INF - edge.weight && dist + edge.weight < distance[edge.to]) {
-                distance[edge.to] = dist + edge.weight;
+            // Bo qua tong vuot long long; van chap nhan gia tri toi da bieu dien duoc.
+            if (dist > MAX_DISTANCE - edge.weight) continue;
+            const long long candidate = dist + edge.weight;
+            if (!reached[edge.to] || candidate < distance[edge.to]) {
+                distance[edge.to] = candidate;
+                reached[edge.to] = true;
                 parent[edge.to] = u;
-                pq.push({distance[edge.to], edge.to});
+                pq.push({candidate, edge.to});
             }
         }
     }
 
-    if (distance[target] != INF) {
-        result.reachable = true;
-        result.distance = distance[target];
-        result.path = restorePath(parent, start, target);
+    if (!reached[target]) {
+        // Neu graph van ket noi toi dich thi moi duong toi dich deu vuot mien long long.
+        result.overflow = dfsReachable(graph, start, target);
+        return result;
     }
+
+    result.reachable = true;
+    result.distance = distance[target];
+    result.path = restorePath(parent, start, target);
     return result;
 }

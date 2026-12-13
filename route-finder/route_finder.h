@@ -4,15 +4,17 @@
 #include <tuple>
 #include <vector>
 
-struct Edge {
+// Kieu canh rieng cho danh sach ke Route Finder, tranh trung voi Edge cua module khac.
+struct RouteEdge {
     int to;
     long long weight;
 };
 
-using Graph = std::vector<std::vector<Edge>>;
+using Graph = std::vector<std::vector<RouteEdge>>;
 
 struct PathResult {
     bool reachable = false;
+    bool overflow = false;
     long long distance = -1;
     std::vector<int> path;
 };

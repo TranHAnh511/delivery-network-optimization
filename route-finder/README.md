@@ -9,7 +9,7 @@ Mô-đun C++17 tìm đường trên đồ thị vô hướng, trong đó đỉnh
 - `main.cpp`: đọc đầu vào, cho phép chọn thuật toán và hiển thị kết quả.
 - `route_finder.h`: khai báo kiểu dữ liệu và giao diện các hàm.
 - `route_finder.cpp`: cài đặt xây dựng đồ thị, BFS, DFS và Dijkstra.
-- `tests/run_scenario_matrix.ps1`: tạo và chạy 115 ca kiểm thử.
+- `tests/run_scenario_matrix.ps1`: tạo và chạy 120 ca kiểm thử.
 - `tests/scenario_test_manifest.json`: mô tả các ca kiểm thử.
 - `tests/scenario_cases/`: đầu vào `.in` và kết quả mong đợi `.expected.txt` cho từng ca.
 - `test_results/scenario_matrix_report.txt`: báo cáo lần chạy gần nhất.
@@ -55,20 +55,23 @@ Chương trình đọc dữ liệu từ đầu vào chuẩn theo thứ tự:
 
 Chương trình in đường đi và tổng trọng số đối với Dijkstra, hoặc số cạnh đối với BFS. DFS in thứ tự duyệt và kết quả kiểm tra kết nối. Nếu có nhiều đường tối ưu, chương trình có thể in ra bất kỳ đường nào có cùng giá trị tối ưu.
 
+Dijkstra hỗ trợ từng trọng số trong phạm vi `long long`. Nếu đích có thể tới nhưng mọi đường đi đều có tổng vượt phạm vi `long long`, chương trình báo tràn tổng thay vì báo nhầm là không có đường đi.
+
 ## Kết quả kiểm thử thực tế
 
-Chạy ma trận bằng GCC C++17 (`-Wall -Wextra -O2`): **115 PASS, 0 FAIL**. Lần chạy gần nhất gồm biên dịch và toàn bộ kiểm thử mất **10,354 giây**.
+Chạy ma trận bằng GCC C++17 (`-Wall -Wextra -O2`): **120 PASS, 0 FAIL**. Lần chạy gần nhất gồm biên dịch và toàn bộ kiểm thử mất **21,672 giây**.
 
 | Nhóm tình huống | Ca | Số ca | Kết quả |
 |---|---:|---:|---|
 | BFS: đồ thị thường, ít cạnh nhất, không có đường đi, đầu trùng đích | S01–S04 | 20 | PASS |
 | DFS: liên thông, không liên thông, đầu trùng đích, đồ thị không cạnh | S05–S08 | 20 | PASS |
-| Dijkstra: thường, đường nhiều cạnh nhẹ hơn, trọng số 0, nhiều đường tối ưu, không có đường, đầu trùng đích | S09–S14 | 30 | PASS |
+| Dijkstra: trọng số lớn, đường nhiều cạnh nhẹ hơn, trọng số 0, nhiều đường tối ưu, không có đường, đầu trùng đích | S09–S14 | 30 | PASS |
 | Một đỉnh, không có cạnh | S15 | 5 | PASS |
 | Dữ liệu lỗi: trọng số âm, đỉnh ngoài phạm vi, lựa chọn sai, đỉnh bắt đầu/đích sai | S16–S20 | 25 | PASS |
 | Cạnh song song, cạnh tự nối, đồ thị nhiều nhánh | S21–S23 | 15 | PASS |
+| Tổng đường đi vượt phạm vi `long long` | S24 | 5 | PASS |
 
-Các đồ thị được tăng đến 100.000 đỉnh. Trường hợp một đỉnh không cạnh được lặp ở năm mức vì không thể tăng kích thước mà vẫn giữ nguyên tình huống đó. Báo cáo chi tiết được lưu ở `test_results/scenario_matrix_report.txt`.
+Các đồ thị được tăng đến 100.000 đỉnh. DFS được kiểm tra trên chuỗi sâu đến 100.000 đỉnh. Runner xác minh các đỉnh liên tiếp trong đường trả về có cạnh thật, đồng thời tính lại số cạnh BFS hoặc tổng trọng số Dijkstra. Trường hợp một đỉnh không cạnh được lặp ở năm mức vì không thể tăng kích thước mà vẫn giữ nguyên tình huống đó. Báo cáo chi tiết được lưu ở `test_results/scenario_matrix_report.txt`.
 
 Để tạo lại dữ liệu test và chạy toàn bộ ma trận, từ thư mục `route-finder/` chạy:
 
@@ -80,5 +83,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests/run_scenario_matrix.ps
 
 - Đồ thị là vô hướng; mỗi cạnh được xem là đi được theo cả hai chiều.
 - Trọng số âm bị từ chối khi đọc đồ thị, kể cả khi chọn BFS hoặc DFS.
-- DFS dùng đệ quy; đồ thị có nhánh sâu đặc biệt lớn có thể gặp giới hạn stack của môi trường chạy.
+- Nếu tổng đường Dijkstra vượt `long long`, chương trình báo tràn và trả mã thoát 2.
 - BFS tối ưu số cạnh, không tối ưu tổng trọng số. Dijkstra yêu cầu trọng số không âm.
+
+## Độ phức tạp
+
+- BFS: `O(V + E)`.
+- DFS: `O(V + E)`.
+- Dijkstra với priority queue: `O((V + E) log V)`.
+
+Trong đó `V` là số đỉnh và `E` là số cạnh.

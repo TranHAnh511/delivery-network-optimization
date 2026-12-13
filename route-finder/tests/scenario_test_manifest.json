@@ -200,7 +200,7 @@
         "expected":  "So canh: 0"
     },
     {
-        "scenario":  "DFS connected graph",
+        "scenario":  "DFS connected chain",
         "level":  1,
         "vertices":  1,
         "edges":  0,
@@ -210,7 +210,7 @@
         "expected":  "Thu tu DFS:|Co duong di giua hai dinh."
     },
     {
-        "scenario":  "DFS connected graph",
+        "scenario":  "DFS connected chain",
         "level":  2,
         "vertices":  10,
         "edges":  9,
@@ -220,7 +220,7 @@
         "expected":  "Thu tu DFS:|Co duong di giua hai dinh."
     },
     {
-        "scenario":  "DFS connected graph",
+        "scenario":  "DFS connected chain",
         "level":  3,
         "vertices":  1000,
         "edges":  999,
@@ -230,7 +230,7 @@
         "expected":  "Thu tu DFS:|Co duong di giua hai dinh."
     },
     {
-        "scenario":  "DFS connected graph",
+        "scenario":  "DFS connected chain",
         "level":  4,
         "vertices":  10000,
         "edges":  9999,
@@ -240,7 +240,7 @@
         "expected":  "Thu tu DFS:|Co duong di giua hai dinh."
     },
     {
-        "scenario":  "DFS connected graph",
+        "scenario":  "DFS connected chain",
         "level":  5,
         "vertices":  100000,
         "edges":  99999,
@@ -400,54 +400,54 @@
         "expected":  "Thu tu DFS: 1|Khong co duong di giua hai dinh."
     },
     {
-        "scenario":  "Dijkstra normal graph",
+        "scenario":  "Dijkstra large edge weight",
         "level":  1,
-        "vertices":  1,
-        "edges":  0,
-        "input_file":  "S09_L1_1.in",
-        "expected_file":  "S09_L1_1.expected.txt",
+        "vertices":  2,
+        "edges":  1,
+        "input_file":  "S09_L1_2.in",
+        "expected_file":  "S09_L1_2.expected.txt",
         "check":  "path",
-        "expected":  "Tong trong so: 0"
+        "expected":  "Tong trong so: 3000000000000000000"
     },
     {
-        "scenario":  "Dijkstra normal graph",
+        "scenario":  "Dijkstra large edge weight",
         "level":  2,
         "vertices":  10,
         "edges":  9,
         "input_file":  "S09_L2_10.in",
         "expected_file":  "S09_L2_10.expected.txt",
         "check":  "path",
-        "expected":  "Tong trong so: 9"
+        "expected":  "Tong trong so: 3000000000000000008"
     },
     {
-        "scenario":  "Dijkstra normal graph",
+        "scenario":  "Dijkstra large edge weight",
         "level":  3,
         "vertices":  1000,
         "edges":  999,
         "input_file":  "S09_L3_1000.in",
         "expected_file":  "S09_L3_1000.expected.txt",
         "check":  "path",
-        "expected":  "Tong trong so: 999"
+        "expected":  "Tong trong so: 3000000000000000998"
     },
     {
-        "scenario":  "Dijkstra normal graph",
+        "scenario":  "Dijkstra large edge weight",
         "level":  4,
         "vertices":  10000,
         "edges":  9999,
         "input_file":  "S09_L4_10000.in",
         "expected_file":  "S09_L4_10000.expected.txt",
         "check":  "path",
-        "expected":  "Tong trong so: 9999"
+        "expected":  "Tong trong so: 3000000000000009998"
     },
     {
-        "scenario":  "Dijkstra normal graph",
+        "scenario":  "Dijkstra large edge weight",
         "level":  5,
         "vertices":  100000,
         "edges":  99999,
         "input_file":  "S09_L5_100000.in",
         "expected_file":  "S09_L5_100000.expected.txt",
         "check":  "path",
-        "expected":  "Tong trong so: 99999"
+        "expected":  "Tong trong so: 9223372036854775807"
     },
     {
         "scenario":  "Dijkstra longer but lighter route",
@@ -1148,5 +1148,55 @@
         "expected_file":  "S23_L5_100000.expected.txt",
         "check":  "path",
         "expected":  "So canh: 1"
+    },
+    {
+        "scenario":  "Dijkstra total overflow",
+        "level":  1,
+        "vertices":  3,
+        "edges":  2,
+        "input_file":  "S24_L1_3.in",
+        "expected_file":  "S24_L1_3.expected.txt",
+        "check":  "overflow",
+        "expected":  "Tong trong so vuot qua mien bieu dien long long."
+    },
+    {
+        "scenario":  "Dijkstra total overflow",
+        "level":  2,
+        "vertices":  10,
+        "edges":  2,
+        "input_file":  "S24_L2_10.in",
+        "expected_file":  "S24_L2_10.expected.txt",
+        "check":  "overflow",
+        "expected":  "Tong trong so vuot qua mien bieu dien long long."
+    },
+    {
+        "scenario":  "Dijkstra total overflow",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  2,
+        "input_file":  "S24_L3_1000.in",
+        "expected_file":  "S24_L3_1000.expected.txt",
+        "check":  "overflow",
+        "expected":  "Tong trong so vuot qua mien bieu dien long long."
+    },
+    {
+        "scenario":  "Dijkstra total overflow",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  2,
+        "input_file":  "S24_L4_10000.in",
+        "expected_file":  "S24_L4_10000.expected.txt",
+        "check":  "overflow",
+        "expected":  "Tong trong so vuot qua mien bieu dien long long."
+    },
+    {
+        "scenario":  "Dijkstra total overflow",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  2,
+        "input_file":  "S24_L5_100000.in",
+        "expected_file":  "S24_L5_100000.expected.txt",
+        "check":  "overflow",
+        "expected":  "Tong trong so vuot qua mien bieu dien long long."
     }
 ]
