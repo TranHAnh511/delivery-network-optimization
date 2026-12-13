@@ -1,59 +1,44 @@
-# Route Finder – Nhiệm vụ 1
+# Route Finder – Thành viên 1
 
-## 1. Giới thiệu và mục tiêu
+## Mục tiêu
 
-Route Finder là mô-đun C++17 của dự án Tối ưu mạng lưới giao hàng. Chương trình mô hình hóa các địa điểm thành đỉnh và các tuyến đường thành cạnh của đồ thị vô hướng. Mục tiêu là hỗ trợ khảo sát kết nối giữa các địa điểm và tìm đường theo số chặng hoặc theo tổng khoảng cách/thời gian.
+Mô-đun C++17 tìm đường trên đồ thị vô hướng, trong đó đỉnh biểu diễn địa điểm và cạnh biểu diễn tuyến đường. BFS tìm đường có ít cạnh nhất; DFS duyệt đồ thị và kiểm tra khả năng kết nối; Dijkstra tìm đường có tổng khoảng cách hoặc thời gian nhỏ nhất. Trọng số cạnh phải không âm.
 
-## 2. Chức năng và thuật toán
+## Tệp trong dự án
 
-- **BFS (Breadth-First Search):** tìm đường có ít cạnh nhất. Thuật toán chỉ xét kết nối giữa các địa điểm, không dùng trọng số.
-- **DFS (Depth-First Search):** duyệt các địa điểm có thể tới từ điểm bắt đầu và kiểm tra khả năng kết nối với điểm đích. Thuật toán không dùng trọng số.
-- **Dijkstra:** tìm đường có tổng trọng số nhỏ nhất từ điểm bắt đầu đến điểm đích. Trọng số biểu diễn khoảng cách hoặc thời gian và phải không âm.
+- `main.cpp`: đọc đầu vào, cho phép chọn thuật toán và hiển thị kết quả.
+- `route_finder.h`: khai báo kiểu dữ liệu và giao diện các hàm.
+- `route_finder.cpp`: cài đặt xây dựng đồ thị, BFS, DFS và Dijkstra.
+- `tests/run_scenario_matrix.ps1`: tạo và chạy 115 ca kiểm thử.
+- `tests/scenario_test_manifest.json`: mô tả các ca kiểm thử.
+- `tests/scenario_cases/`: đầu vào `.in` và kết quả mong đợi `.expected.txt` cho từng ca.
+- `test_results/scenario_matrix_report.txt`: báo cáo lần chạy gần nhất.
 
-Khi có nhiều đường cùng tối ưu, chương trình có thể in ra bất kỳ một đường tối ưu nào. Nếu không có đường đi, BFS và Dijkstra thông báo rằng không tồn tại đường đi.
+## Biên dịch và chạy trên Windows PowerShell (MSYS2 UCRT64)
 
-## 3. Cấu trúc dự án
-
-- `main.cpp`: đọc dữ liệu đầu vào, nhận lựa chọn thuật toán và hiển thị kết quả.
-- `route_finder.h`: khai báo cấu trúc dữ liệu và giao diện các hàm của mô-đun.
-- `route_finder.cpp`: xây dựng đồ thị và cài đặt BFS, DFS, Dijkstra.
-- `tests/run_scenario_matrix.ps1`: tạo và chạy ma trận kiểm thử gồm 115 ca.
-- `tests/scenario_test_manifest.json`: danh sách mô tả các ca kiểm thử.
-- `tests/scenario_cases/`: các tệp đầu vào `.in` và kết quả mong đợi `.expected.txt` được tạo bởi runner.
-- `test_results/scenario_matrix_report.txt`: báo cáo lần chạy kiểm thử gần nhất.
-
-## 4. Yêu cầu, biên dịch và chạy
-
-### Yêu cầu
-
-- GCC hỗ trợ C++17.
-- PowerShell trên Windows để chạy script kiểm thử.
-
-### Biên dịch chương trình
-
-Mở terminal tại thư mục gốc của repository rồi chuyển vào mô-đun:
+Yêu cầu GCC hỗ trợ C++17. Từ thư mục gốc của repository, chuyển vào mô-đun:
 
 ```powershell
 Set-Location route-finder
+g++ --version
+g++ -std=c++17 -Wall -Wextra -pedantic main.cpp route_finder.cpp -o route_finder.exe
 ```
 
-Tại đây, biên dịch chương trình:
+Chạy chương trình bằng:
 
 ```powershell
-g++ -std=c++17 -Wall -Wextra -g main.cpp route_finder.cpp -o main.exe
+.\route_finder.exe
 ```
 
-### Định dạng đầu vào
-
-Nhập lần lượt:
+Chương trình đọc dữ liệu từ đầu vào chuẩn theo thứ tự:
 
 1. Số đỉnh `n` và số cạnh `m`.
-2. `m` dòng cạnh theo dạng `u v w`, với `u`, `v` là hai đầu mút và `w` là trọng số không âm.
-3. Lựa chọn thuật toán: `1` cho BFS, `2` cho DFS, `3` cho Dijkstra.
+2. `m` dòng cạnh `u v w`, trong đó `u`, `v` là hai đầu mút và `w` là trọng số không âm.
+3. Thuật toán: `1` cho BFS, `2` cho DFS, `3` cho Dijkstra.
 4. Đỉnh bắt đầu.
 5. Đỉnh đích; với DFS, đây là đỉnh cần kiểm tra khả năng kết nối.
 
-Các đỉnh được đánh số từ `1` đến `n`. Ví dụ, dữ liệu sau chạy Dijkstra từ đỉnh 1 đến đỉnh 5:
+Đỉnh được đánh số từ `1` đến `n`. Ví dụ sau tìm đường Dijkstra từ đỉnh 1 đến đỉnh 5:
 
 ```text
 5 6
@@ -68,14 +53,32 @@ Các đỉnh được đánh số từ `1` đến `n`. Ví dụ, dữ liệu sau
 5
 ```
 
-Chương trình in đường đi và tổng trọng số. Khi chạy tương tác trong terminal, chương trình chờ Enter sau khi hiện kết quả; khi đầu vào được chuyển hướng, chương trình tự kết thúc.
+Chương trình in đường đi và tổng trọng số đối với Dijkstra, hoặc số cạnh đối với BFS. DFS in thứ tự duyệt và kết quả kiểm tra kết nối. Nếu có nhiều đường tối ưu, chương trình có thể in ra bất kỳ đường nào có cùng giá trị tối ưu.
 
-### Chạy bộ kiểm thử
+## Kết quả kiểm thử thực tế
 
-Từ thư mục `route-finder/`, chạy lệnh sau để biên dịch và chạy 115 ca kiểm thử, bao gồm 23 tình huống ở 5 mức quy mô:
+Chạy ma trận bằng GCC C++17 (`-Wall -Wextra -O2`): **115 PASS, 0 FAIL**. Lần chạy gần nhất gồm biên dịch và toàn bộ kiểm thử mất **10,354 giây**.
+
+| Nhóm tình huống | Ca | Số ca | Kết quả |
+|---|---:|---:|---|
+| BFS: đồ thị thường, ít cạnh nhất, không có đường đi, đầu trùng đích | S01–S04 | 20 | PASS |
+| DFS: liên thông, không liên thông, đầu trùng đích, đồ thị không cạnh | S05–S08 | 20 | PASS |
+| Dijkstra: thường, đường nhiều cạnh nhẹ hơn, trọng số 0, nhiều đường tối ưu, không có đường, đầu trùng đích | S09–S14 | 30 | PASS |
+| Một đỉnh, không có cạnh | S15 | 5 | PASS |
+| Dữ liệu lỗi: trọng số âm, đỉnh ngoài phạm vi, lựa chọn sai, đỉnh bắt đầu/đích sai | S16–S20 | 25 | PASS |
+| Cạnh song song, cạnh tự nối, đồ thị nhiều nhánh | S21–S23 | 15 | PASS |
+
+Các đồ thị được tăng đến 100.000 đỉnh. Trường hợp một đỉnh không cạnh được lặp ở năm mức vì không thể tăng kích thước mà vẫn giữ nguyên tình huống đó. Báo cáo chi tiết được lưu ở `test_results/scenario_matrix_report.txt`.
+
+Để tạo lại dữ liệu test và chạy toàn bộ ma trận, từ thư mục `route-finder/` chạy:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tests/run_scenario_matrix.ps1
 ```
 
-Runner tự tạo lại các tệp đầu vào và expected trong `tests/scenario_cases/`. Kết quả được lưu trong `test_results/scenario_matrix_report.txt`.
+## Phạm vi và giới hạn
+
+- Đồ thị là vô hướng; mỗi cạnh được xem là đi được theo cả hai chiều.
+- Trọng số âm bị từ chối khi đọc đồ thị, kể cả khi chọn BFS hoặc DFS.
+- DFS dùng đệ quy; đồ thị có nhánh sâu đặc biệt lớn có thể gặp giới hạn stack của môi trường chạy.
+- BFS tối ưu số cạnh, không tối ưu tổng trọng số. Dijkstra yêu cầu trọng số không âm.
