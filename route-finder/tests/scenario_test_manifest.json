@@ -1,0 +1,1152 @@
+﻿[
+    {
+        "scenario":  "BFS normal",
+        "level":  1,
+        "vertices":  1,
+        "edges":  0,
+        "input_file":  "S01_L1_1.in",
+        "expected_file":  "S01_L1_1.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 0"
+    },
+    {
+        "scenario":  "BFS normal",
+        "level":  2,
+        "vertices":  10,
+        "edges":  9,
+        "input_file":  "S01_L2_10.in",
+        "expected_file":  "S01_L2_10.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 9"
+    },
+    {
+        "scenario":  "BFS normal",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  999,
+        "input_file":  "S01_L3_1000.in",
+        "expected_file":  "S01_L3_1000.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 999"
+    },
+    {
+        "scenario":  "BFS normal",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  9999,
+        "input_file":  "S01_L4_10000.in",
+        "expected_file":  "S01_L4_10000.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 9999"
+    },
+    {
+        "scenario":  "BFS normal",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  99999,
+        "input_file":  "S01_L5_100000.in",
+        "expected_file":  "S01_L5_100000.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 99999"
+    },
+    {
+        "scenario":  "BFS shortest edge count",
+        "level":  1,
+        "vertices":  2,
+        "edges":  2,
+        "input_file":  "S02_L1_2.in",
+        "expected_file":  "S02_L1_2.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 1"
+    },
+    {
+        "scenario":  "BFS shortest edge count",
+        "level":  2,
+        "vertices":  10,
+        "edges":  10,
+        "input_file":  "S02_L2_10.in",
+        "expected_file":  "S02_L2_10.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 1"
+    },
+    {
+        "scenario":  "BFS shortest edge count",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  1000,
+        "input_file":  "S02_L3_1000.in",
+        "expected_file":  "S02_L3_1000.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 1"
+    },
+    {
+        "scenario":  "BFS shortest edge count",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  10000,
+        "input_file":  "S02_L4_10000.in",
+        "expected_file":  "S02_L4_10000.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 1"
+    },
+    {
+        "scenario":  "BFS shortest edge count",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  100000,
+        "input_file":  "S02_L5_100000.in",
+        "expected_file":  "S02_L5_100000.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 1"
+    },
+    {
+        "scenario":  "BFS no path",
+        "level":  1,
+        "vertices":  2,
+        "edges":  0,
+        "input_file":  "S03_L1_2.in",
+        "expected_file":  "S03_L1_2.expected.txt",
+        "check":  "unreachable",
+        "expected":  "Khong ton tai duong di"
+    },
+    {
+        "scenario":  "BFS no path",
+        "level":  2,
+        "vertices":  10,
+        "edges":  8,
+        "input_file":  "S03_L2_10.in",
+        "expected_file":  "S03_L2_10.expected.txt",
+        "check":  "unreachable",
+        "expected":  "Khong ton tai duong di"
+    },
+    {
+        "scenario":  "BFS no path",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  998,
+        "input_file":  "S03_L3_1000.in",
+        "expected_file":  "S03_L3_1000.expected.txt",
+        "check":  "unreachable",
+        "expected":  "Khong ton tai duong di"
+    },
+    {
+        "scenario":  "BFS no path",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  9998,
+        "input_file":  "S03_L4_10000.in",
+        "expected_file":  "S03_L4_10000.expected.txt",
+        "check":  "unreachable",
+        "expected":  "Khong ton tai duong di"
+    },
+    {
+        "scenario":  "BFS no path",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  99998,
+        "input_file":  "S03_L5_100000.in",
+        "expected_file":  "S03_L5_100000.expected.txt",
+        "check":  "unreachable",
+        "expected":  "Khong ton tai duong di"
+    },
+    {
+        "scenario":  "BFS start equals target",
+        "level":  1,
+        "vertices":  1,
+        "edges":  0,
+        "input_file":  "S04_L1_1.in",
+        "expected_file":  "S04_L1_1.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 0"
+    },
+    {
+        "scenario":  "BFS start equals target",
+        "level":  2,
+        "vertices":  10,
+        "edges":  0,
+        "input_file":  "S04_L2_10.in",
+        "expected_file":  "S04_L2_10.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 0"
+    },
+    {
+        "scenario":  "BFS start equals target",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  0,
+        "input_file":  "S04_L3_1000.in",
+        "expected_file":  "S04_L3_1000.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 0"
+    },
+    {
+        "scenario":  "BFS start equals target",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  0,
+        "input_file":  "S04_L4_10000.in",
+        "expected_file":  "S04_L4_10000.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 0"
+    },
+    {
+        "scenario":  "BFS start equals target",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  0,
+        "input_file":  "S04_L5_100000.in",
+        "expected_file":  "S04_L5_100000.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 0"
+    },
+    {
+        "scenario":  "DFS connected graph",
+        "level":  1,
+        "vertices":  1,
+        "edges":  0,
+        "input_file":  "S05_L1_1.in",
+        "expected_file":  "S05_L1_1.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS:|Co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS connected graph",
+        "level":  2,
+        "vertices":  10,
+        "edges":  9,
+        "input_file":  "S05_L2_10.in",
+        "expected_file":  "S05_L2_10.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS:|Co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS connected graph",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  999,
+        "input_file":  "S05_L3_1000.in",
+        "expected_file":  "S05_L3_1000.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS:|Co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS connected graph",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  9999,
+        "input_file":  "S05_L4_10000.in",
+        "expected_file":  "S05_L4_10000.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS:|Co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS connected graph",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  99999,
+        "input_file":  "S05_L5_100000.in",
+        "expected_file":  "S05_L5_100000.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS:|Co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS disconnected graph",
+        "level":  1,
+        "vertices":  3,
+        "edges":  1,
+        "input_file":  "S06_L1_3.in",
+        "expected_file":  "S06_L1_3.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS: 1|Khong co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS disconnected graph",
+        "level":  2,
+        "vertices":  10,
+        "edges":  1,
+        "input_file":  "S06_L2_10.in",
+        "expected_file":  "S06_L2_10.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS: 1|Khong co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS disconnected graph",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  1,
+        "input_file":  "S06_L3_1000.in",
+        "expected_file":  "S06_L3_1000.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS: 1|Khong co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS disconnected graph",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  1,
+        "input_file":  "S06_L4_10000.in",
+        "expected_file":  "S06_L4_10000.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS: 1|Khong co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS disconnected graph",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  1,
+        "input_file":  "S06_L5_100000.in",
+        "expected_file":  "S06_L5_100000.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS: 1|Khong co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS start equals target",
+        "level":  1,
+        "vertices":  1,
+        "edges":  0,
+        "input_file":  "S07_L1_1.in",
+        "expected_file":  "S07_L1_1.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS: 1|Co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS start equals target",
+        "level":  2,
+        "vertices":  10,
+        "edges":  9,
+        "input_file":  "S07_L2_10.in",
+        "expected_file":  "S07_L2_10.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS: 1|Co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS start equals target",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  999,
+        "input_file":  "S07_L3_1000.in",
+        "expected_file":  "S07_L3_1000.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS: 1|Co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS start equals target",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  9999,
+        "input_file":  "S07_L4_10000.in",
+        "expected_file":  "S07_L4_10000.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS: 1|Co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS start equals target",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  99999,
+        "input_file":  "S07_L5_100000.in",
+        "expected_file":  "S07_L5_100000.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS: 1|Co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS graph with no edges",
+        "level":  1,
+        "vertices":  1,
+        "edges":  0,
+        "input_file":  "S08_L1_1.in",
+        "expected_file":  "S08_L1_1.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS:|Co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS graph with no edges",
+        "level":  2,
+        "vertices":  10,
+        "edges":  0,
+        "input_file":  "S08_L2_10.in",
+        "expected_file":  "S08_L2_10.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS: 1|Khong co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS graph with no edges",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  0,
+        "input_file":  "S08_L3_1000.in",
+        "expected_file":  "S08_L3_1000.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS: 1|Khong co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS graph with no edges",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  0,
+        "input_file":  "S08_L4_10000.in",
+        "expected_file":  "S08_L4_10000.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS: 1|Khong co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "DFS graph with no edges",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  0,
+        "input_file":  "S08_L5_100000.in",
+        "expected_file":  "S08_L5_100000.expected.txt",
+        "check":  "dfs",
+        "expected":  "Thu tu DFS: 1|Khong co duong di giua hai dinh."
+    },
+    {
+        "scenario":  "Dijkstra normal graph",
+        "level":  1,
+        "vertices":  1,
+        "edges":  0,
+        "input_file":  "S09_L1_1.in",
+        "expected_file":  "S09_L1_1.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 0"
+    },
+    {
+        "scenario":  "Dijkstra normal graph",
+        "level":  2,
+        "vertices":  10,
+        "edges":  9,
+        "input_file":  "S09_L2_10.in",
+        "expected_file":  "S09_L2_10.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 9"
+    },
+    {
+        "scenario":  "Dijkstra normal graph",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  999,
+        "input_file":  "S09_L3_1000.in",
+        "expected_file":  "S09_L3_1000.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 999"
+    },
+    {
+        "scenario":  "Dijkstra normal graph",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  9999,
+        "input_file":  "S09_L4_10000.in",
+        "expected_file":  "S09_L4_10000.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 9999"
+    },
+    {
+        "scenario":  "Dijkstra normal graph",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  99999,
+        "input_file":  "S09_L5_100000.in",
+        "expected_file":  "S09_L5_100000.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 99999"
+    },
+    {
+        "scenario":  "Dijkstra longer but lighter route",
+        "level":  1,
+        "vertices":  2,
+        "edges":  2,
+        "input_file":  "S10_L1_2.in",
+        "expected_file":  "S10_L1_2.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 0"
+    },
+    {
+        "scenario":  "Dijkstra longer but lighter route",
+        "level":  2,
+        "vertices":  10,
+        "edges":  10,
+        "input_file":  "S10_L2_10.in",
+        "expected_file":  "S10_L2_10.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 0"
+    },
+    {
+        "scenario":  "Dijkstra longer but lighter route",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  1000,
+        "input_file":  "S10_L3_1000.in",
+        "expected_file":  "S10_L3_1000.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 0"
+    },
+    {
+        "scenario":  "Dijkstra longer but lighter route",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  10000,
+        "input_file":  "S10_L4_10000.in",
+        "expected_file":  "S10_L4_10000.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 0"
+    },
+    {
+        "scenario":  "Dijkstra longer but lighter route",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  100000,
+        "input_file":  "S10_L5_100000.in",
+        "expected_file":  "S10_L5_100000.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 0"
+    },
+    {
+        "scenario":  "Dijkstra zero weight",
+        "level":  1,
+        "vertices":  1,
+        "edges":  0,
+        "input_file":  "S11_L1_1.in",
+        "expected_file":  "S11_L1_1.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 0"
+    },
+    {
+        "scenario":  "Dijkstra zero weight",
+        "level":  2,
+        "vertices":  10,
+        "edges":  9,
+        "input_file":  "S11_L2_10.in",
+        "expected_file":  "S11_L2_10.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 0"
+    },
+    {
+        "scenario":  "Dijkstra zero weight",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  999,
+        "input_file":  "S11_L3_1000.in",
+        "expected_file":  "S11_L3_1000.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 0"
+    },
+    {
+        "scenario":  "Dijkstra zero weight",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  9999,
+        "input_file":  "S11_L4_10000.in",
+        "expected_file":  "S11_L4_10000.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 0"
+    },
+    {
+        "scenario":  "Dijkstra zero weight",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  99999,
+        "input_file":  "S11_L5_100000.in",
+        "expected_file":  "S11_L5_100000.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 0"
+    },
+    {
+        "scenario":  "Dijkstra multiple optimal routes",
+        "level":  1,
+        "vertices":  4,
+        "edges":  4,
+        "input_file":  "S12_L1_4.in",
+        "expected_file":  "S12_L1_4.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 2"
+    },
+    {
+        "scenario":  "Dijkstra multiple optimal routes",
+        "level":  2,
+        "vertices":  10,
+        "edges":  4,
+        "input_file":  "S12_L2_10.in",
+        "expected_file":  "S12_L2_10.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 2"
+    },
+    {
+        "scenario":  "Dijkstra multiple optimal routes",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  4,
+        "input_file":  "S12_L3_1000.in",
+        "expected_file":  "S12_L3_1000.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 2"
+    },
+    {
+        "scenario":  "Dijkstra multiple optimal routes",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  4,
+        "input_file":  "S12_L4_10000.in",
+        "expected_file":  "S12_L4_10000.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 2"
+    },
+    {
+        "scenario":  "Dijkstra multiple optimal routes",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  4,
+        "input_file":  "S12_L5_100000.in",
+        "expected_file":  "S12_L5_100000.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 2"
+    },
+    {
+        "scenario":  "Dijkstra no path",
+        "level":  1,
+        "vertices":  2,
+        "edges":  0,
+        "input_file":  "S13_L1_2.in",
+        "expected_file":  "S13_L1_2.expected.txt",
+        "check":  "unreachable",
+        "expected":  "Khong ton tai duong di"
+    },
+    {
+        "scenario":  "Dijkstra no path",
+        "level":  2,
+        "vertices":  10,
+        "edges":  8,
+        "input_file":  "S13_L2_10.in",
+        "expected_file":  "S13_L2_10.expected.txt",
+        "check":  "unreachable",
+        "expected":  "Khong ton tai duong di"
+    },
+    {
+        "scenario":  "Dijkstra no path",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  998,
+        "input_file":  "S13_L3_1000.in",
+        "expected_file":  "S13_L3_1000.expected.txt",
+        "check":  "unreachable",
+        "expected":  "Khong ton tai duong di"
+    },
+    {
+        "scenario":  "Dijkstra no path",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  9998,
+        "input_file":  "S13_L4_10000.in",
+        "expected_file":  "S13_L4_10000.expected.txt",
+        "check":  "unreachable",
+        "expected":  "Khong ton tai duong di"
+    },
+    {
+        "scenario":  "Dijkstra no path",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  99998,
+        "input_file":  "S13_L5_100000.in",
+        "expected_file":  "S13_L5_100000.expected.txt",
+        "check":  "unreachable",
+        "expected":  "Khong ton tai duong di"
+    },
+    {
+        "scenario":  "Dijkstra start equals target",
+        "level":  1,
+        "vertices":  1,
+        "edges":  0,
+        "input_file":  "S14_L1_1.in",
+        "expected_file":  "S14_L1_1.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 0"
+    },
+    {
+        "scenario":  "Dijkstra start equals target",
+        "level":  2,
+        "vertices":  10,
+        "edges":  0,
+        "input_file":  "S14_L2_10.in",
+        "expected_file":  "S14_L2_10.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 0"
+    },
+    {
+        "scenario":  "Dijkstra start equals target",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  0,
+        "input_file":  "S14_L3_1000.in",
+        "expected_file":  "S14_L3_1000.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 0"
+    },
+    {
+        "scenario":  "Dijkstra start equals target",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  0,
+        "input_file":  "S14_L4_10000.in",
+        "expected_file":  "S14_L4_10000.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 0"
+    },
+    {
+        "scenario":  "Dijkstra start equals target",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  0,
+        "input_file":  "S14_L5_100000.in",
+        "expected_file":  "S14_L5_100000.expected.txt",
+        "check":  "path",
+        "expected":  "Tong trong so: 0"
+    },
+    {
+        "scenario":  "Single vertex and no edges",
+        "level":  1,
+        "vertices":  1,
+        "edges":  0,
+        "input_file":  "S15_L1_1.in",
+        "expected_file":  "S15_L1_1.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 0"
+    },
+    {
+        "scenario":  "Single vertex and no edges",
+        "level":  2,
+        "vertices":  1,
+        "edges":  0,
+        "input_file":  "S15_L2_1.in",
+        "expected_file":  "S15_L2_1.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 0"
+    },
+    {
+        "scenario":  "Single vertex and no edges",
+        "level":  3,
+        "vertices":  1,
+        "edges":  0,
+        "input_file":  "S15_L3_1.in",
+        "expected_file":  "S15_L3_1.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 0"
+    },
+    {
+        "scenario":  "Single vertex and no edges",
+        "level":  4,
+        "vertices":  1,
+        "edges":  0,
+        "input_file":  "S15_L4_1.in",
+        "expected_file":  "S15_L4_1.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 0"
+    },
+    {
+        "scenario":  "Single vertex and no edges",
+        "level":  5,
+        "vertices":  1,
+        "edges":  0,
+        "input_file":  "S15_L5_1.in",
+        "expected_file":  "S15_L5_1.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 0"
+    },
+    {
+        "scenario":  "Negative weight",
+        "level":  1,
+        "vertices":  2,
+        "edges":  1,
+        "input_file":  "S16_L1_2.in",
+        "expected_file":  "S16_L1_2.expected.txt",
+        "check":  "error",
+        "expected":  "Canh khong hop le"
+    },
+    {
+        "scenario":  "Negative weight",
+        "level":  2,
+        "vertices":  10,
+        "edges":  9,
+        "input_file":  "S16_L2_10.in",
+        "expected_file":  "S16_L2_10.expected.txt",
+        "check":  "error",
+        "expected":  "Canh khong hop le"
+    },
+    {
+        "scenario":  "Negative weight",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  999,
+        "input_file":  "S16_L3_1000.in",
+        "expected_file":  "S16_L3_1000.expected.txt",
+        "check":  "error",
+        "expected":  "Canh khong hop le"
+    },
+    {
+        "scenario":  "Negative weight",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  9999,
+        "input_file":  "S16_L4_10000.in",
+        "expected_file":  "S16_L4_10000.expected.txt",
+        "check":  "error",
+        "expected":  "Canh khong hop le"
+    },
+    {
+        "scenario":  "Negative weight",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  99999,
+        "input_file":  "S16_L5_100000.in",
+        "expected_file":  "S16_L5_100000.expected.txt",
+        "check":  "error",
+        "expected":  "Canh khong hop le"
+    },
+    {
+        "scenario":  "Vertex outside range",
+        "level":  1,
+        "vertices":  2,
+        "edges":  1,
+        "input_file":  "S17_L1_2.in",
+        "expected_file":  "S17_L1_2.expected.txt",
+        "check":  "error",
+        "expected":  "Canh khong hop le"
+    },
+    {
+        "scenario":  "Vertex outside range",
+        "level":  2,
+        "vertices":  10,
+        "edges":  1,
+        "input_file":  "S17_L2_10.in",
+        "expected_file":  "S17_L2_10.expected.txt",
+        "check":  "error",
+        "expected":  "Canh khong hop le"
+    },
+    {
+        "scenario":  "Vertex outside range",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  1,
+        "input_file":  "S17_L3_1000.in",
+        "expected_file":  "S17_L3_1000.expected.txt",
+        "check":  "error",
+        "expected":  "Canh khong hop le"
+    },
+    {
+        "scenario":  "Vertex outside range",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  1,
+        "input_file":  "S17_L4_10000.in",
+        "expected_file":  "S17_L4_10000.expected.txt",
+        "check":  "error",
+        "expected":  "Canh khong hop le"
+    },
+    {
+        "scenario":  "Vertex outside range",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  1,
+        "input_file":  "S17_L5_100000.in",
+        "expected_file":  "S17_L5_100000.expected.txt",
+        "check":  "error",
+        "expected":  "Canh khong hop le"
+    },
+    {
+        "scenario":  "Invalid algorithm choice",
+        "level":  1,
+        "vertices":  1,
+        "edges":  0,
+        "input_file":  "S18_L1_1.in",
+        "expected_file":  "S18_L1_1.expected.txt",
+        "check":  "error",
+        "expected":  "Lua chon khong hop le."
+    },
+    {
+        "scenario":  "Invalid algorithm choice",
+        "level":  2,
+        "vertices":  10,
+        "edges":  9,
+        "input_file":  "S18_L2_10.in",
+        "expected_file":  "S18_L2_10.expected.txt",
+        "check":  "error",
+        "expected":  "Lua chon khong hop le."
+    },
+    {
+        "scenario":  "Invalid algorithm choice",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  999,
+        "input_file":  "S18_L3_1000.in",
+        "expected_file":  "S18_L3_1000.expected.txt",
+        "check":  "error",
+        "expected":  "Lua chon khong hop le."
+    },
+    {
+        "scenario":  "Invalid algorithm choice",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  9999,
+        "input_file":  "S18_L4_10000.in",
+        "expected_file":  "S18_L4_10000.expected.txt",
+        "check":  "error",
+        "expected":  "Lua chon khong hop le."
+    },
+    {
+        "scenario":  "Invalid algorithm choice",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  99999,
+        "input_file":  "S18_L5_100000.in",
+        "expected_file":  "S18_L5_100000.expected.txt",
+        "check":  "error",
+        "expected":  "Lua chon khong hop le."
+    },
+    {
+        "scenario":  "Invalid start vertex",
+        "level":  1,
+        "vertices":  2,
+        "edges":  1,
+        "input_file":  "S19_L1_2.in",
+        "expected_file":  "S19_L1_2.expected.txt",
+        "check":  "error",
+        "expected":  "Dinh bat dau khong hop le."
+    },
+    {
+        "scenario":  "Invalid start vertex",
+        "level":  2,
+        "vertices":  10,
+        "edges":  9,
+        "input_file":  "S19_L2_10.in",
+        "expected_file":  "S19_L2_10.expected.txt",
+        "check":  "error",
+        "expected":  "Dinh bat dau khong hop le."
+    },
+    {
+        "scenario":  "Invalid start vertex",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  999,
+        "input_file":  "S19_L3_1000.in",
+        "expected_file":  "S19_L3_1000.expected.txt",
+        "check":  "error",
+        "expected":  "Dinh bat dau khong hop le."
+    },
+    {
+        "scenario":  "Invalid start vertex",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  9999,
+        "input_file":  "S19_L4_10000.in",
+        "expected_file":  "S19_L4_10000.expected.txt",
+        "check":  "error",
+        "expected":  "Dinh bat dau khong hop le."
+    },
+    {
+        "scenario":  "Invalid start vertex",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  99999,
+        "input_file":  "S19_L5_100000.in",
+        "expected_file":  "S19_L5_100000.expected.txt",
+        "check":  "error",
+        "expected":  "Dinh bat dau khong hop le."
+    },
+    {
+        "scenario":  "Invalid destination vertex",
+        "level":  1,
+        "vertices":  2,
+        "edges":  2,
+        "input_file":  "S20_L1_2.in",
+        "expected_file":  "S20_L1_2.expected.txt",
+        "check":  "error",
+        "expected":  "Dinh dich khong hop le."
+    },
+    {
+        "scenario":  "Invalid destination vertex",
+        "level":  2,
+        "vertices":  10,
+        "edges":  18,
+        "input_file":  "S20_L2_10.in",
+        "expected_file":  "S20_L2_10.expected.txt",
+        "check":  "error",
+        "expected":  "Dinh dich khong hop le."
+    },
+    {
+        "scenario":  "Invalid destination vertex",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  1998,
+        "input_file":  "S20_L3_1000.in",
+        "expected_file":  "S20_L3_1000.expected.txt",
+        "check":  "error",
+        "expected":  "Dinh dich khong hop le."
+    },
+    {
+        "scenario":  "Invalid destination vertex",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  19998,
+        "input_file":  "S20_L4_10000.in",
+        "expected_file":  "S20_L4_10000.expected.txt",
+        "check":  "error",
+        "expected":  "Dinh dich khong hop le."
+    },
+    {
+        "scenario":  "Invalid destination vertex",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  199998,
+        "input_file":  "S20_L5_100000.in",
+        "expected_file":  "S20_L5_100000.expected.txt",
+        "check":  "error",
+        "expected":  "Dinh dich khong hop le."
+    },
+    {
+        "scenario":  "Parallel edges",
+        "level":  1,
+        "vertices":  2,
+        "edges":  2,
+        "input_file":  "S21_L1_2.in",
+        "expected_file":  "S21_L1_2.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 1"
+    },
+    {
+        "scenario":  "Parallel edges",
+        "level":  2,
+        "vertices":  10,
+        "edges":  10,
+        "input_file":  "S21_L2_10.in",
+        "expected_file":  "S21_L2_10.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 9"
+    },
+    {
+        "scenario":  "Parallel edges",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  1000,
+        "input_file":  "S21_L3_1000.in",
+        "expected_file":  "S21_L3_1000.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 999"
+    },
+    {
+        "scenario":  "Parallel edges",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  10000,
+        "input_file":  "S21_L4_10000.in",
+        "expected_file":  "S21_L4_10000.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 9999"
+    },
+    {
+        "scenario":  "Parallel edges",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  100000,
+        "input_file":  "S21_L5_100000.in",
+        "expected_file":  "S21_L5_100000.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 99999"
+    },
+    {
+        "scenario":  "Self-loop edges",
+        "level":  1,
+        "vertices":  1,
+        "edges":  1,
+        "input_file":  "S22_L1_1.in",
+        "expected_file":  "S22_L1_1.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 0"
+    },
+    {
+        "scenario":  "Self-loop edges",
+        "level":  2,
+        "vertices":  10,
+        "edges":  19,
+        "input_file":  "S22_L2_10.in",
+        "expected_file":  "S22_L2_10.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 9"
+    },
+    {
+        "scenario":  "Self-loop edges",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  1999,
+        "input_file":  "S22_L3_1000.in",
+        "expected_file":  "S22_L3_1000.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 999"
+    },
+    {
+        "scenario":  "Self-loop edges",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  19999,
+        "input_file":  "S22_L4_10000.in",
+        "expected_file":  "S22_L4_10000.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 9999"
+    },
+    {
+        "scenario":  "Self-loop edges",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  199999,
+        "input_file":  "S22_L5_100000.in",
+        "expected_file":  "S22_L5_100000.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 99999"
+    },
+    {
+        "scenario":  "Branching graph",
+        "level":  1,
+        "vertices":  1,
+        "edges":  0,
+        "input_file":  "S23_L1_1.in",
+        "expected_file":  "S23_L1_1.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 0"
+    },
+    {
+        "scenario":  "Branching graph",
+        "level":  2,
+        "vertices":  10,
+        "edges":  9,
+        "input_file":  "S23_L2_10.in",
+        "expected_file":  "S23_L2_10.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 1"
+    },
+    {
+        "scenario":  "Branching graph",
+        "level":  3,
+        "vertices":  1000,
+        "edges":  999,
+        "input_file":  "S23_L3_1000.in",
+        "expected_file":  "S23_L3_1000.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 1"
+    },
+    {
+        "scenario":  "Branching graph",
+        "level":  4,
+        "vertices":  10000,
+        "edges":  9999,
+        "input_file":  "S23_L4_10000.in",
+        "expected_file":  "S23_L4_10000.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 1"
+    },
+    {
+        "scenario":  "Branching graph",
+        "level":  5,
+        "vertices":  100000,
+        "edges":  99999,
+        "input_file":  "S23_L5_100000.in",
+        "expected_file":  "S23_L5_100000.expected.txt",
+        "check":  "path",
+        "expected":  "So canh: 1"
+    }
+]
