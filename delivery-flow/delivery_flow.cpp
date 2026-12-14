@@ -1,99 +1,118 @@
 #include "delivery_flow.h"
-#include <queue>
-#include <algorithm>
-#include <climits>
 
-using namespace std;
+#include <algorithm>
+#include <limits>
+#include <queue>
+
+namespace {
+
+struct Arc {
+    int to;
+    long long cap;  // sức chứa còn lại
+};
 
 class Dinic {
-private:
-    struct Edge {
-        int to, rev;
-        long long cap;
-    };
-
-    int n;
-    vector<vector<Edge>> adj;
-    vector<int> level, work;
-
-    bool bfs(int s, int t) {
-        fill(level.begin(), level.end(), -1);
-        queue<int> q;
-        q.push(s);
-        level[s] = 0;
-
-        while (!q.empty()) {
-            int u = q.front();
-            q.pop();
-            for (const Edge& e : adj[u]) {
-                if (e.cap > 0 && level[e.to] == -1) {
-                    level[e.to] = level[u] + 1;
-                    q.push(e.to);
-                }
-            }
-        }
-        return level[t] != -1;
-    }
-
-    long long dfs(int u, int t, long long flow) {
-        if (u == t) return flow;
-        for (int &i = work[u]; i < (int)adj[u].size(); i++) {
-            Edge &e = adj[u][i];
-            if (e.cap > 0 && level[e.to] == level[u] + 1) {
-                long long pushed = dfs(e.to, t, min(flow, e.cap));
-                if (pushed > 0) {
-                    e.cap -= pushed;
-                    adj[e.to][e.rev].cap += pushed;
-                    return pushed;
-                }
-            }
-        }
-        return 0;
-    }
-
 public:
-    Dinic(int n) {
-        this->n = n;
-        adj.resize(n + 1);
-        level.resize(n + 1);
-        work.resize(n + 1);
-    }
+    explicit Dinic(int n) : n(n), adj(n + 1), level(n + 1), it(n + 1) {}
 
+    // Thêm cạnh u -> v (sức chứa cap) và cạnh ngược v -> u (sức chứa 0)
     void addEdge(int u, int v, long long cap) {
-        int revU = adj[u].size();
-        int revV = adj[v].size();
-        adj[u].push_back({v, revV, cap});
-        adj[v].push_back({u, revU, 0});
+        adj[u].push_back((int)arcs.size());
+        arcs.push_back({v, cap});
+        adj[v].push_back((int)arcs.size());
+        arcs.push_back({u, 0});
     }
 
     long long maxFlow(int s, int t) {
-        if (s == t) return 0;
-        long long result = 0;
+        long long flow = 0;
+        const long long INF = std::numeric_limits<long long>::max();
         while (bfs(s, t)) {
-            fill(work.begin(), work.end(), 0);
-            while (true) {
-                long long pushed = dfs(s, t, LLONG_MAX);
-                if (pushed == 0) break;
-                result += pushed;
+            std::fill(it.begin(), it.end(), 0);
+            while (long long pushed = dfs(s, t, INF)) flow += pushed;
+        }
+        return flow;
+    }
+
+private:
+    int n;
+    std::vector<Arc> arcs;
+    std::vector<std::vector<int>> adj;
+    std::vector<int> level, it;
+
+    // Xây đồ thị phân tầng bằng BFS trên các cạnh còn sức chứa
+    bool bfs(int s, int t) {
+        std::fill(level.begin(), level.end(), -1);
+        std::queue<int> q;
+        level[s] = 0;
+        q.push(s);
+        while (!q.empty()) {
+            int u = q.front();
+            q.pop();
+            for (int id : adj[u]) {
+                if (arcs[id].cap > 0 && level[arcs[id].to] < 0) {
+                    level[arcs[id].to] = level[u] + 1;
+                    q.push(arcs[id].to);
+                }
             }
         }
-        return result;
+        return level[t] >= 0;
+    }
+
+    // Đẩy luồng chặn (blocking flow) bằng DFS, chỉ đi theo tầng tăng dần
+    long long dfs(int u, int t, long long pushed) {
+        if (u == t) return pushed;
+        for (int& i = it[u]; i < (int)adj[u].size(); ++i) {
+            int id = adj[u][i];
+            int v = arcs[id].to;
+            if (arcs[id].cap > 0 && level[v] == level[u] + 1) {
+                long long d = dfs(v, t, std::min(pushed, arcs[id].cap));
+                if (d > 0) {
+                    arcs[id].cap -= d;
+                    arcs[id ^ 1].cap += d;
+                    return d;
+                }
+            }
+        }
+        return 0;
     }
 };
 
-long long maxFlow(int n, const vector<FlowEdgeInput>& edges, int source, int sink) {
-    if (n <= 0 || source < 1 || source > n || sink < 1 || sink > n || source == sink) {
-        return 0;
+}  // namespace
+
+FlowResult solveMaxFlow(int n, const std::vector<FlowEdge>& edges, int source, int sink) {
+    FlowResult res{true, "", 0};
+
+    if (n < 1) {
+        res.ok = false;
+        res.error = "So dia diem n phai >= 1.";
+        return res;
+    }
+    if (source < 1 || source > n || sink < 1 || sink > n) {
+        res.ok = false;
+        res.error = "Source/sink phai nam trong khoang 1..n.";
+        return res;
+    }
+    if (source == sink) {
+        res.ok = false;
+        res.error = "Source va sink phai khac nhau.";
+        return res;
     }
 
     Dinic dinic(n);
-    for (const auto& edge : edges) {
-        if (edge.from >= 1 && edge.from <= n &&
-            edge.to >= 1 && edge.to <= n &&
-            edge.capacity >= 0) {
-            dinic.addEdge(edge.from, edge.to, edge.capacity);
+    for (const FlowEdge& e : edges) {
+        if (e.u < 1 || e.u > n || e.v < 1 || e.v > n) {
+            res.ok = false;
+            res.error = "Co tuyen duong chua dia diem ngoai khoang 1..n.";
+            return res;
         }
+        if (e.capacity < 0) {
+            res.ok = false;
+            res.error = "Suc chua phai la so khong am.";
+            return res;
+        }
+        dinic.addEdge(e.u, e.v, e.capacity);
     }
 
-    return dinic.maxFlow(source, sink);
+    res.maxFlow = dinic.maxFlow(source, sink);
+    return res;
 }
