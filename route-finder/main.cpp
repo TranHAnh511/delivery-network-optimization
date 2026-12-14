@@ -1,15 +1,8 @@
 #include "route_finder.h"
 
 #include <iostream>
-#include <limits>
 #include <tuple>
 #include <vector>
-
-#ifdef _WIN32
-#include <io.h>
-#else
-#include <unistd.h>
-#endif
 
 using namespace std;
 
@@ -113,16 +106,6 @@ int main() {
             else
                 cout << "Tong trong so: " << result.distance << '\n';
         }
-    }
-
-#ifdef _WIN32
-    const bool interactiveInput = _isatty(_fileno(stdin)) != 0;
-#else
-    const bool interactiveInput = isatty(fileno(stdin)) != 0;
-#endif
-    if (interactiveInput) {
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cin.get();
     }
 
     return 0;

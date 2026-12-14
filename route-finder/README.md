@@ -59,7 +59,7 @@ Dijkstra hỗ trợ từng trọng số trong phạm vi `long long`. Nếu đíc
 
 ## Kết quả kiểm thử thực tế
 
-Chạy ma trận bằng GCC C++17 (`-Wall -Wextra -O2`): **120 PASS, 0 FAIL**. Lần chạy gần nhất gồm biên dịch và toàn bộ kiểm thử mất **21,672 giây**.
+Chạy ma trận bằng GCC C++17 (`-Wall -Wextra -O2`): **120 PASS, 0 FAIL**. Lần chạy gần nhất gồm biên dịch và toàn bộ kiểm thử mất **21,665 giây**.
 
 | Nhóm tình huống | Ca | Số ca | Kết quả |
 |---|---:|---:|---|
