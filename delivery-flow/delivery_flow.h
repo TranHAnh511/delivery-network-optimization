@@ -1,18 +1,25 @@
 #ifndef DELIVERY_FLOW_H
 #define DELIVERY_FLOW_H
 
+#include <string>
 #include <vector>
 
-struct FlowEdgeInput {
-    int from;
-    int to;
+// Một tuyến đường có hướng u -> v với sức chứa capacity (địa điểm đánh số 1..n)
+struct FlowEdge {
+    int u;
+    int v;
     long long capacity;
 };
 
-// Tinh luong cuc dai tren do thi co huong.
-// Cac dinh duoc danh so tu 1 den n.
-// Tra ve 0 neu source == sink hoac khong co duong di co luu luong.
-long long maxFlow(int n, const std::vector<FlowEdgeInput>& edges,
-                  int source, int sink);
+// Kết quả của mô-đun Delivery Flow
+struct FlowResult {
+    bool ok;             // false nếu dữ liệu đầu vào không hợp lệ
+    std::string error;   // mô tả lỗi khi ok == false
+    long long maxFlow;   // giá trị luồng cực đại (0 nghĩa là không thể vận chuyển đến đích)
+};
+
+// Tính luồng cực đại từ source đến sink bằng thuật toán Dinic.
+// Không in ra màn hình; chương trình gọi tự hiển thị kết quả.
+FlowResult solveMaxFlow(int n, const std::vector<FlowEdge>& edges, int source, int sink);
 
 #endif
